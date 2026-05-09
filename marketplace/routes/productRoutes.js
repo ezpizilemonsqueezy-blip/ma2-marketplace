@@ -11,11 +11,11 @@ router.route('/product-category').get(productController.getProductStats);
 
 router
   .route('/top-3-cheap')
-  .get(authController.protect, productController.aliasTopCheap, productController.getAllProducts);
+  .get(productController.aliasTopCheap, productController.getAllProducts);
 
 router
   .route('/')
-  .get(authController.protect, productController.getAllProducts)
+  .get(productController.getAllProducts)
   .post(productController.checkBody, productController.createProduct);
 
 router
